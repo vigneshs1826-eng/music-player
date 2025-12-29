@@ -1,0 +1,343 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>spotify Music</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#fdfbfb,#ebedee);
+  color:#333;
+}
+
+/* HEADER */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:25px 60px;
+  background:#fff;
+}
+
+.topbar h1{
+  font-size:28px;
+}
+
+.topbar nav a{
+  margin-left:25px;
+  cursor:pointer;
+  font-weight:500;
+  text-decoration:none;
+  color:#333;
+}
+
+.topbar nav a.active{
+  color:#ff6f91;
+}
+
+/* HERO PLAYER */
+.hero{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:60px;
+  gap:60px;
+}
+
+.hero-left{
+  flex:1;
+}
+
+.hero-left h2{
+  font-size:22px;
+  color:#ff6f91;
+}
+
+.hero-left h1{
+  font-size:42px;
+  margin:15px 0;
+}
+
+.hero-left p{
+  font-size:18px;
+  color:#555;
+}
+
+.progress-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:30px 0;
+}
+
+.progress{
+  flex:1;
+  height:6px;
+  background:#ddd;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress-fill{
+  height:100%;
+  width:50%;
+  background:linear-gradient(90deg,#ff9a9e,#fad0c4);
+  animation:move 3s infinite alternate;
+}
+
+@keyframes move{
+  from{width:25%}
+  to{width:80%}
+}
+
+.controls i{
+  font-size:30px;
+  margin-right:30px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.play{
+  font-size:42px;
+  color:#ff6f91;
+}
+
+.controls i:hover{
+  transform:scale(1.2);
+}
+
+.hero-right img{
+  width:420px;
+  border-radius:30px;
+}
+
+/* ALBUMS */
+.albums{
+  padding:60px;
+}
+
+.albums h2{
+  font-size:32px;
+  color:#ff6f91;
+  margin-bottom:30px;
+}
+
+.album-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+  margin-top:30px;
+}
+
+.album{
+  background:#fff;
+  padding:15px;
+  border-radius:20px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.album img{
+  width:100%;
+  border-radius:20px;
+  margin-bottom:10px;
+}
+
+.album:hover{
+  transform:translateY(-5px);
+  box-shadow:0 5px 15px rgba(255,105,145,0.4);
+}
+
+/* PLAYLIST BOTTOM */
+.playlist-section{
+  padding:60px;
+}
+
+.playlist-section h2{
+  font-size:32px;
+  color:#ff6f91;
+  margin-bottom:20px;
+}
+
+.playlist{
+  margin-top:30px;
+}
+
+.song{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding:18px;
+  margin-bottom:18px;
+  border-radius:20px;
+  background:#fff;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.song img{
+  width:70px;
+  height:70px;
+  border-radius:15px;
+}
+
+.song:hover{
+  background:linear-gradient(90deg,#ffdde1,#ee9ca7);
+  transform:translateX(8px);
+}
+
+.song.active{
+  background:linear-gradient(90deg,#ff9a9e,#fad0c4);
+}
+
+.song span{
+  margin-left:auto;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:30px;
+  background:#fff;
+  margin-top:40px;
+}
+
+/* ANIMATIONS */
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="topbar">
+  <h1>🎶 MelodyFlow</h1>
+  <nav>
+    <a class="active">Home</a>
+    <a>Albums</a>
+    <a>Artists</a>
+    <a>Playlist</a>
+  </nav>
+</header>
+
+<!-- HERO PLAYER -->
+<section class="hero">
+  <div class="hero-left">
+    <h2>Now Playing</h2>
+    <h1>machi open the bottle</h1>
+    <p>yuvan shankar raja • Melody Hits</p>
+
+    <div class="progress-box">
+      <span>1:30</span>
+      <div class="progress">
+        <div class="progress-fill"></div>
+      </div>
+      <span>5:34</span>
+    </div>
+
+    <div class="controls">
+      <i class="fa-solid fa-backward"></i>
+      <i class="fa-solid fa-play play"></i>
+      <i class="fa-solid fa-forward"></i>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <img src="Mankatha Movie Hd Images.jpeg" alt="album">
+  </div>
+</section>
+
+<!-- ALBUMS -->
+<section class="albums">
+  <h2>Popular Melody Albums</h2>
+  <div class="album-grid">
+    <div class="album">
+      <img src="poster for '96 (2018).jpeg">
+      <h4>96</h4>
+      <p>govind vasantha</p>
+    </div>
+    <div class="album">
+      <img src="O Kadhal Kanmani [ஓ காதல் கண்மணி] (2015).jpeg">
+      <h4>OK Kanmani</h4>
+      <p>A.R. Rahman</p>
+    </div>
+    <div class="album">
+      <img src="download.jpeg">
+      <h4>thalapathi</h4>
+      <p>A.R. Rahman</p>
+    </div>
+    <div class="album">
+      <img src="Alaipayuthey poster 💌.jpeg">
+      <h4>alaipayuthey</h4>
+      <p>A.R. Rahman</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYLIST -->
+<section class="playlist-section">
+  <h2>🎵 Melody Playlist</h2>
+  <div class="playlist">
+    <div class="song active">
+      <img src="Mankatha Movie Hd Images.jpeg">
+      <div class="song-info">
+        <h4>machi open the bottle</h4>
+        <p>yuvan</p>
+      </div>
+      <span>5:34</span>
+    </div>
+
+    <div class="song">
+      <img src="Sitharama.jpeg">
+      <div class="song-info">
+        <h4>kurumugil</h4>
+        <p>sai vignesh</p>
+      </div>
+      <span>3:39</span>
+    </div>
+
+    <div class="song">
+      <img src="Stranger Things - Jacob Boghosian.jpeg">
+      <div class="song-info">
+        <h4>running up that hill</h4>
+        <p>micheal stein</p>
+      </div>
+      <span>4:55</span>
+    </div>
+
+    <div class="song">
+      <img src="Sitharama.jpeg">
+      <div class="song-info">
+        <h4>kurumugil</h4>
+        <p>Sitharaman</p>
+      </div>
+      <span>6:09</span>
+    </div>
+
+    <div class="song">
+      <img src="poster for '96 (2018).jpeg">
+      <div class="song-info">
+        <h4>96</h4>
+        <p>govinda vasantha</p>
+      </div>
+      <span>4:45</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 MelodyFlow Music • Designed by vignesh</p>
+</footer>
+
+</body>
+</html>
